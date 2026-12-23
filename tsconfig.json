@@ -19,6 +19,7 @@
     "exactOptionalPropertyTypes": false,
 
     "allowImportingTsExtensions": true,
+    "ignoreDeprecations": "6.0",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "esModuleInterop": true,
