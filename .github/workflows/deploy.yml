@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner for Ubuntu jobs. Automatic runs use Ubicloud by default; set ACTIONS_RUNNER to override them.
+        required: true
+        type: choice
+        options:
+          - ubicloud-standard-2
+          - ubicloud-standard-4
+          - ubuntu-latest
+        default: ubicloud-standard-2
 
 permissions:
   contents: read
@@ -18,7 +28,7 @@ concurrency:
 jobs:
   build:
     name: ビルド
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -44,7 +54,7 @@ jobs:
   deploy:
     name: GitHub Pages へ公開
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || vars.ACTIONS_RUNNER || 'ubicloud-standard-2' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
